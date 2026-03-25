@@ -1,0 +1,697 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Тест норм IRKUTSK | Проверка знаний правил</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,500;14..32,600;14..32,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #f8fafc;
+            --bg-secondary: #ffffff;
+            --text-primary: #0f172a;
+            --text-secondary: #334155;
+            --border-color: #e2e8f0;
+            --card-bg: #ffffff;
+            --accent: #3b6eff;
+            --accent-hover: #2c5ae3;
+            --accent-soft: #eef3ff;
+            --correct-bg: #e0f2e7;
+            --wrong-bg: #fee9e6;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.02);
+        }
+
+        body.dark {
+            --bg-primary: #0a0c12;
+            --bg-secondary: #11161f;
+            --text-primary: #eef2ff;
+            --text-secondary: #9ca3af;
+            --border-color: #1f2a38;
+            --card-bg: #11161f;
+            --accent: #3b6eff;
+            --accent-soft: #1e2a3a;
+            --correct-bg: #123e2c;
+            --wrong-bg: #451e1e;
+            --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5);
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.5;
+            transition: background 0.2s, color 0.2s;
+            min-height: 100vh;
+        }
+
+        .app-container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 1.5rem;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+            gap: 1rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 1rem;
+        }
+        .title h1 {
+            font-size: 1.7rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent), #8aabff);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+        .title p {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .actions {
+            display: flex;
+            gap: 0.75rem;
+        }
+        .theme-toggle, .restart-btn {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 40px;
+            padding: 0.5rem 1rem;
+            font-size: 0.9rem;
+            cursor: pointer;
+            color: var(--text-primary);
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .theme-toggle:hover, .restart-btn:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .quiz-card {
+            background: var(--card-bg);
+            border-radius: 32px;
+            border: 1px solid var(--border-color);
+            padding: 2rem;
+            box-shadow: var(--shadow);
+            flex: 1;
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.2s ease;
+        }
+        .screen.active {
+            display: block;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px);}
+            to { opacity: 1; transform: translateY(0);}
+        }
+
+        .btn {
+            background: var(--accent);
+            border: none;
+            color: white;
+            font-weight: 600;
+            padding: 0.8rem 1.5rem;
+            border-radius: 60px;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: 0.2s;
+            font-family: inherit;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .btn:hover {
+            background: var(--accent-hover);
+            transform: scale(0.98);
+        }
+        .btn-outline {
+            background: transparent;
+            border: 1px solid var(--border-color);
+            color: var(--text-primary);
+        }
+        .btn-outline:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+
+        .size-options {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            margin: 2rem 0;
+            flex-wrap: wrap;
+        }
+        .size-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 24px;
+            padding: 1.2rem 1.5rem;
+            text-align: center;
+            cursor: pointer;
+            transition: 0.2s;
+            flex: 1;
+            min-width: 120px;
+        }
+        .size-card:hover {
+            border-color: var(--accent);
+            transform: translateY(-3px);
+        }
+        .size-card i {
+            font-size: 2rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+
+        .question-header {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 1.5rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .question-text {
+            font-size: 1.3rem;
+            font-weight: 600;
+            margin-bottom: 1.8rem;
+        }
+        .options-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.9rem;
+            margin-bottom: 2rem;
+        }
+        .option {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border-color);
+            border-radius: 60px;
+            padding: 0.9rem 1.2rem;
+            cursor: pointer;
+            transition: 0.1s;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .option:hover {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+        }
+        .option.selected {
+            border-color: var(--accent);
+            background: var(--accent-soft);
+            box-shadow: 0 0 0 1px var(--accent);
+        }
+        .option-letter {
+            font-weight: 700;
+            background: var(--bg-primary);
+            width: 28px;
+            height: 28px;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 30px;
+            border: 1px solid var(--border-color);
+        }
+        .quiz-nav {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+        }
+
+        .result-stats {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .score-circle {
+            background: var(--accent-soft);
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 1rem;
+            font-size: 2.5rem;
+            font-weight: 800;
+            border: 3px solid var(--accent);
+        }
+        .percent-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+        .percent-table td {
+            padding: 0.8rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+        .correct-stat { color: #2bcc7a; font-weight: 700; }
+        .wrong-stat { color: #ff7b5c; font-weight: 700; }
+
+        /* Разбор ошибок */
+        .mistakes-section {
+            margin-top: 2rem;
+            border-top: 2px solid var(--border-color);
+            padding-top: 1.5rem;
+        }
+        .mistakes-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            margin-bottom: 1rem;
+        }
+        .mistakes-header h3 {
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .mistakes-list {
+            max-height: 500px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            padding-right: 0.5rem;
+        }
+        .mistake-item {
+            background: var(--bg-secondary);
+            border-radius: 20px;
+            padding: 1rem;
+            border-left: 4px solid;
+            transition: 0.1s;
+        }
+        .mistake-item.correct-item {
+            border-left-color: #2bcc7a;
+        }
+        .mistake-item.wrong-item {
+            border-left-color: #ff7b5c;
+        }
+        .mistake-question {
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .mistake-details {
+            font-size: 0.85rem;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 1rem;
+            margin-top: 0.5rem;
+            color: var(--text-secondary);
+        }
+        .your-answer {
+            background: var(--wrong-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .correct-answer {
+            background: var(--correct-bg);
+            padding: 0.2rem 0.6rem;
+            border-radius: 20px;
+        }
+        .badge-correct {
+            color: #2bcc7a;
+            font-weight: 600;
+        }
+        .badge-wrong {
+            color: #ff7b5c;
+            font-weight: 600;
+        }
+
+        footer {
+            margin-top: 2rem;
+            text-align: center;
+            font-size: 0.7rem;
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 550px) {
+            .quiz-card { padding: 1.2rem; }
+            .question-text { font-size: 1.1rem; }
+        }
+    </style>
+</head>
+<body>
+<div class="app-container">
+    <div class="header">
+        <div class="title">
+            <h1><i class="fas fa-clipboard-list"></i> Знание правил IRKUTSK</h1>
+            <p>Проверка положений ГОСС | ОПГ | Общие нормативы</p>
+        </div>
+        <div class="actions">
+            <button class="theme-toggle" id="themeToggle"><i class="fas fa-moon"></i> <span>Тема</span></button>
+            <button class="restart-btn" id="globalRestartBtn"><i class="fas fa-undo-alt"></i> Рестарт</button>
+        </div>
+    </div>
+
+    <div class="quiz-card">
+        <!-- экран приветствия -->
+        <div id="startScreen" class="screen active">
+            <div style="text-align: center; padding: 1rem 0;">
+                <i class="fas fa-gavel" style="font-size: 3rem; color: var(--accent); margin-bottom: 1rem;"></i>
+                <h2>Тест по своду правил</h2>
+                <p style="margin: 1rem 0; color: var(--text-secondary);">Проверьте свои знания: назначение заместителей, обязанности лидеров, вербовки, переводы, нормативы, термины RP и все ключевые положения.</p>
+                <button class="btn" id="startBtn"><i class="fas fa-play"></i> Начать тест</button>
+            </div>
+        </div>
+
+        <!-- экран выбора количества -->
+        <div id="sizeScreen" class="screen">
+            <h3 style="text-align: center;">Выберите объём теста</h3>
+            <div class="size-options">
+                <div class="size-card" data-size="small">
+                    <i class="fas fa-seedling"></i>
+                    <h3>Мало</h3>
+                    <p>10 вопросов · базовое</p>
+                </div>
+                <div class="size-card" data-size="medium">
+                    <i class="fas fa-chart-line"></i>
+                    <h3>Средний</h3>
+                    <p>25 вопросов · основной свод</p>
+                </div>
+                <div class="size-card" data-size="full">
+                    <i class="fas fa-brain"></i>
+                    <h3>Длинный тест</h3>
+                    <p>45 вопросов · все пункты</p>
+                </div>
+            </div>
+            <div style="text-align: center; margin-top: 1rem;">
+                <button class="btn-outline btn" id="backToStartBtn"><i class="fas fa-arrow-left"></i> Назад</button>
+            </div>
+        </div>
+
+        <!-- экран тестирования -->
+        <div id="quizScreen" class="screen">
+            <div class="question-header">
+                <span><i class="fas fa-question-circle"></i> Вопрос <span id="currentQNumber">1</span> / <span id="totalQCount">0</span></span>
+                <span><i class="fas fa-check-circle"></i> Отвечено: <span id="answeredCount">0</span></span>
+            </div>
+            <div class="question-text" id="questionText"></div>
+            <div class="options-list" id="optionsContainer"></div>
+            <div class="quiz-nav">
+                <button class="btn-outline btn" id="prevBtn"><i class="fas fa-chevron-left"></i> Назад</button>
+                <button class="btn" id="nextBtn">Далее <i class="fas fa-chevron-right"></i></button>
+                <button class="btn-outline btn" id="finishBtn" style="display: none;">Завершить тест</button>
+            </div>
+        </div>
+
+        <!-- экран результатов -->
+        <div id="resultScreen" class="screen">
+            <div class="result-stats">
+                <div class="score-circle" id="percentCircle">0%</div>
+                <h2>Результаты</h2>
+                <p id="correctWrongText">0 правильных · 0 ошибок</p>
+            </div>
+            <table class="percent-table">
+                <tr><td><strong>✅ Правильные ответы</strong></td><td id="correctCountTable">0</td><td id="correctPercentTable">0%</td></tr>
+                <tr><td><strong>❌ Ошибочные ответы</strong></td><td id="wrongCountTable">0</td><td id="wrongPercentTable">0%</td></tr>
+                <tr style="font-weight: 700; background: var(--accent-soft);"><td><strong>📊 Общий процент знаний</strong></td><td colspan="2" id="totalPercentFinal">0%</td></tr>
+            </table>
+
+            <!-- БЛОК РАЗБОРА ОШИБОК (полный список с деталями) -->
+            <div class="mistakes-section" id="mistakesSection">
+                <div class="mistakes-header">
+                    <h3><i class="fas fa-clipboard-list"></i> Подробный разбор ответов</h3>
+                    <button class="btn-outline btn" id="toggleMistakesBtn" style="padding: 0.3rem 0.8rem; font-size: 0.8rem;"><i class="fas fa-eye"></i> Свернуть</button>
+                </div>
+                <div id="mistakesContainer" class="mistakes-list"></div>
+            </div>
+
+            <div class="restart-quiz" style="margin-top: 1.5rem; text-align: center;">
+                <button class="btn" id="restartResultBtn"><i class="fas fa-sync-alt"></i> Пройти заново</button>
+            </div>
+        </div>
+    </div>
+    <footer>Основано на официальных правилах IRKUTSK (ГОСС/ОПГ) — все пункты учтены. В конце доступен полный разбор.</footer>
+</div>
+
+<script>
+    // --------------------------------------------------------------
+    //  БАЗА ВОПРОСОВ (сгенерирована по каждому разделу правил)
+    // --------------------------------------------------------------
+    const questionsBank = [
+        { text: "Что из перечисленного НЕ входит в проверку кандидата при назначении заместителя?", options: ["Просмотр Чёрного списка", "Проверка /history", "Проверка улучшений на копипаст", "Наличие привилегий Discord Nitro"], correct: 3 },
+        { text: "Как лидер должен фиксировать обзвон кандидата?", options: ["Скриншотом чата", "Фрапсом (видео)", "Аудиосообщением в VK", "Устным рапортом"], correct: 1 },
+        { text: "Минимальный уровень игрока для подачи заявления на лидерство/заместителя?", options: ["5 уровень", "8 уровень", "10 уровень", "6 уровень"], correct: 1 },
+        { text: "Сколько часов в будни обязан проводить лидер в игре (согласно общим правилам)?", options: ["1 час", "2 часа", "3 часа", "4 часа"], correct: 1 },
+        { text: "Какое наказание за неактив лидера в течение 15 дней?", options: ["Предупреждение", "Снятие + бан на лидерство 15 дней", "Штраф", "Понижение ранга"], correct: 1 },
+        { text: "Что из перечисленного запрещено в волне департамента (/d)?", options: ["Использование тегов [Пра-во]", "OOC информация", "Сообщение о вербовке", "Вызов на связь"], correct: 1 },
+        { text: "Какой тег используется для УМВД в /d волне?", options: ["[МВД]", "[УМВД]", "[Полиция]", "[Гос-во]"], correct: 1 },
+        { text: "Запрещено ли использовать цветные заголовки в форумных разделах организаций?", options: ["Разрешены любые цвета", "Только белый цвет", "Только красный для важного", "Любые пастельные"], correct: 1 },
+        { text: "Кому подчиняется ФСБ согласно иерархии ГОСС?", options: ["Губернатору и законам", "Напрямую ГИБДД", "Министерству обороны", "Независимая структура"], correct: 0 },
+        { text: "Какой максимальный ранг можно получить при переводе в другую гос. организацию?", options: ["5 ранг", "6 ранг", "7 ранг", "8 ранг"], correct: 2 },
+        { text: "Запрещены переводы из каких организаций?", options: ["Армия и ФСБ", "Больница, СМИ, Правительство", "УМВД и ГИБДД", "ФСИН и УМВД"], correct: 1 },
+        { text: "Сколько человек минимум должно быть от фракции-вербовщика при вербовке ФСБ?", options: ["2 человека", "3 человека", "4 человека", "5 человек"], correct: 2 },
+        { text: "В какой день недели ФСБ проводит вербовку в Министерство обороны?", options: ["Понедельник", "Вторник", "Среда", "Четверг"], correct: 0 },
+        { text: "Какое максимальное количество собеседований может одновременно проводиться в Пресс-центре (/news)?", options: ["1", "2", "3", "4"], correct: 2 },
+        { text: "До скольки часов по МСК разрешено проводить собеседования через Пресс-центр?", options: ["До 20:00", "До 22:00", "До 23:00", "Круглосуточно"], correct: 2 },
+        { text: "Какие аксессуары разрешены для сотрудников УМВД/ФСБ?", options: ["Любые цветные маски", "Мед. маски без принта, солнцезащитные очки", "Только часы", "Бейсболки"], correct: 1 },
+        { text: "Какой дресс-код у Армии по аксессуарам?", options: ["Цветные очки", "Чёрные классические часы, очки с прозрачными линзами", "Повязки", "Любые рюкзаки с принтом"], correct: 1 },
+        { text: "В течение какого времени лидер обязан рассмотреть заявление о приеме?", options: ["12 часов", "24 часа", "48 часов", "6 часов"], correct: 1 },
+        { text: "Сколько дней снимается устный выговор (при перевыполненной норме)?", options: ["1 день", "3 дня", "6 дней", "7 дней"], correct: 1 },
+        { text: "Сколько устных выговоров = строгий выговор?", options: ["1 устный", "2 устных", "3 устных", "4 устных"], correct: 1 },
+        { text: "Что входит в 'выполненную норму' для лидера?", options: ["1 лекция, 2 собеседования, 2 часа на сервере", "Только 1 мероприятие", "3 часа на сервере", "1 вербовка и 1 лекция"], correct: 0 },
+        { text: "Сколько RP ситуаций в неделю должен проводить лидер (по еженедельному нормативу)?", options: ["2", "3 качественные RP-ситуации", "4", "1"], correct: 1 },
+        { text: "Что означает термин 'MG' в RP?", options: ["GodMode", "MetaGaming (использование OOC знаний)", "DeathMatch", "PowerGaming"], correct: 1 },
+        { text: "Что означает 'FearRP'?", options: ["Без страха смерти", "Персонаж должен реагировать на опасности", "Быстрая перезарядка", "Телепортация"], correct: 1 },
+        { text: "Что запрещено в соответствии с главой 'Запреты' лидерам?", options: ["Повышать/увольнять за внутриигровую валюту", "Использовать /sms", "Проводить собеседования", "Выдавать префиксы"], correct: 0 },
+        { text: "Может ли лидер отказать в переводе сотруднику?", options: ["Да, может", "Нет, обязан принять", "Только с разрешения ГС", "Только если ранг ниже 3"], correct: 0 },
+        { text: "При переводе из ФСБ в Армию, какая корректировка ранга?", options: ["-2 ранга", "+2 ранга", "Без потери", "+1 ранг"], correct: 1 },
+        { text: "Сколько дней составляет максимальный срок неактива для лидера ГОСС с разрешения?", options: ["3 дня раз в 2 недели", "7 дней", "10 дней", "14 дней"], correct: 0 },
+        { text: "Что из перечисленного обязательно для раздела организации на форуме?", options: ["Тема с мемами", "Жалобы, Отчётность, Устав, ЧС", "Спортивные обсуждения", "Фотогалерея"], correct: 1 },
+        { text: "Кто имеет право выдавать роли и префикс при назначении заместителя?", options: ["Любой сотрудник", "Лидер/заместитель после объяснения", "ГС проекта", "Администратор"], correct: 1 },
+        { text: "Какое наказание за использование полу-круглых скобок в волне департамента?", options: ["Предупреждение", "Бан чата 30 минут (1-7 ранг)", "Увольнение", "Штраф"], correct: 1 },
+        { text: "Может ли ФСБ проводить собеседования в Пресс-центре?", options: ["Да, всегда", "Нет, только с разрешения ГС", "Да, по пятницам", "Только для ОПГ"], correct: 1 },
+        { text: "Что из перечисленного относится к нарушению 'ПГ'?", options: ["Игнорирование страха смерти", "Смертельный бой без причины", "Геройство, выход за рамки реализма", "Использование IC в OOC"], correct: 2 },
+        { text: "Что обязан сделать лидер при подозрении на блат во время обзвона кандидата?", options: ["Отказать сразу", "Затребовать фрапс, при отсутствии — снятие", "Написать жалобу в лс", "Устроить голосование"], correct: 1 },
+        { text: "Сколько совместных мероприятий входит в еженедельный норматив?", options: ["1 совместное мероприятие", "2", "3", "Не требуется"], correct: 0 },
+        { text: "Кому подчиняется Больница согласно иерархии?", options: ["Губернатору", "ФСБ напрямую", "ГИБДД", "Министерству здравоохранения"], correct: 0 },
+        { text: "Что из перечисленного запрещено делать лидеру при вербовке (ФСБ)?", options: ["Запугивать кандидата", "Изучать документы", "Проводить тест", "Приглашать после одобрения"], correct: 0 },
+        { text: "Какое максимальное количество предупреждений = устный выговор?", options: ["1", "2", "3", "4"], correct: 1 },
+        { text: "Что означает 'ФЦК' в RP-терминологии?", options: ["Фракционное убийство", "Форумная цитата", "Фейковый контроль", "Фикс команды"], correct: 0 },
+        { text: "В течение какого времени нужно выложить отчёт о норме (после дня)?", options: ["До 9:00 МСК следующего дня", "До 12:00 дня", "До 23:59", "В течение 24 часов"], correct: 0 },
+        { text: "Какой ранг считается старшим составом, запрещённым для вербовки ФСБ?", options: ["5-6 ранг", "8-10 ранг", "7 ранг", "Любой ранг"], correct: 1 },
+        { text: "Можно ли лидеру занимать руководящие должности на других проектах?", options: ["Да, можно", "Запрещено (п. 5.12)", "С разрешения ГС", "Только если не мешает"], correct: 1 },
+        { text: "Что такое 'натянутая норма'?", options: ["1 лекция, 1 мероприятие, 1ч30м", "2 лекции, 3 собеседования", "Отсутствие отчёта", "Выполнение половины"], correct: 0 },
+        { text: "Какой статус у СМИ в системе ГОСС?", options: ["Полностью подчиняется ФСБ", "Независимая организация, подчиняется на законодательном уровне", "Часть правительства", "В составе УМВД"], correct: 1 },
+        { text: "Какой срок снятия строгого выговора при выполнении задания ГС?", options: ["3 дня", "6 дней", "7 дней", "10 дней"], correct: 1 }
+    ];
+
+    let currentQuestions = [];
+    let userAnswers = [];
+    let currentIndex = 0;
+    let quizActive = false;
+
+    const startScreen = document.getElementById('startScreen');
+    const sizeScreen = document.getElementById('sizeScreen');
+    const quizScreen = document.getElementById('quizScreen');
+    const resultScreen = document.getElementById('resultScreen');
+
+    const startBtn = document.getElementById('startBtn');
+    const backToStartBtn = document.getElementById('backToStartBtn');
+    const globalRestartBtn = document.getElementById('globalRestartBtn');
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const finishBtn = document.getElementById('finishBtn');
+    const questionText = document.getElementById('questionText');
+    const optionsContainer = document.getElementById('optionsContainer');
+    const currentQNumberSpan = document.getElementById('currentQNumber');
+    const totalQCountSpan = document.getElementById('totalQCount');
+    const answeredCountSpan = document.getElementById('answeredCount');
+
+    // тема
+    const themeToggle = document.getElementById('themeToggle');
+    function initTheme() {
+        const saved = localStorage.getItem('irkutsk_theme');
+        if (saved === 'dark') document.body.classList.add('dark');
+        else document.body.classList.remove('dark');
+    }
+    themeToggle.addEventListener('click', () => {
+        document.body.classList.toggle('dark');
+        localStorage.setItem('irkutsk_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
+    });
+    initTheme();
+
+    function showScreen(screenName) {
+        startScreen.classList.remove('active');
+        sizeScreen.classList.remove('active');
+        quizScreen.classList.remove('active');
+        resultScreen.classList.remove('active');
+        if (screenName === 'start') startScreen.classList.add('active');
+        if (screenName === 'size') sizeScreen.classList.add('active');
+        if (screenName === 'quiz') quizScreen.classList.add('active');
+        if (screenName === 'result') resultScreen.classList.add('active');
+    }
+
+    function selectQuizSize(size) {
+        let count = 0;
+        if (size === 'small') count = 10;
+        else if (size === 'medium') count = 25;
+        else count = questionsBank.length;
+        const shuffled = [...questionsBank];
+        for (let i = shuffled.length - 1; i > 0; i--) {
+            const j = Math.floor(Math.random() * (i + 1));
+            [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+        }
+        currentQuestions = shuffled.slice(0, count);
+        userAnswers = new Array(currentQuestions.length).fill(null);
+        currentIndex = 0;
+        quizActive = true;
+        renderCurrentQuestion();
+        updateProgressStats();
+        showScreen('quiz');
+    }
+
+    function renderCurrentQuestion() {
+        if (!quizActive || currentQuestions.length === 0) return;
+        const q = currentQuestions[currentIndex];
+        questionText.innerText = q.text;
+        totalQCountSpan.innerText = currentQuestions.length;
+        currentQNumberSpan.innerText = currentIndex + 1;
+        optionsContainer.innerHTML = '';
+        q.options.forEach((opt, idx) => {
+            const optionDiv = document.createElement('div');
+            optionDiv.className = 'option';
+            if (userAnswers[currentIndex] === idx) optionDiv.classList.add('selected');
+            const letter = String.fromCharCode(65+idx);
+            optionDiv.innerHTML = `<span class="option-letter">${letter}</span><span>${opt}</span>`;
+            optionDiv.addEventListener('click', () => {
+                userAnswers[currentIndex] = idx;
+                renderCurrentQuestion();
+                updateProgressStats();
+            });
+            optionsContainer.appendChild(optionDiv);
+        });
+        if (currentIndex === currentQuestions.length - 1) {
+            nextBtn.style.display = 'none';
+            finishBtn.style.display = 'inline-flex';
+        } else {
+            nextBtn.style.display = 'inline-flex';
+            finishBtn.style.display = 'none';
+        }
+        prevBtn.disabled = (currentIndex === 0);
+    }
+
+    function updateProgressStats() {
+        const answered = userAnswers.filter(a => a !== null).length;
+        answeredCountSpan.innerText = answered;
+    }
+
+    function nextQuestion() { if (currentIndex < currentQuestions.length - 1) { currentIndex++; renderCurrentQuestion(); } }
+    function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderCurrentQuestion(); } }
+
+    function finishQuiz() {
+        let correct = 0;
+        currentQuestions.forEach((q, idx) => {
+            const userAns = userAnswers[idx];
+            if (userAns !== null && userAns === q.correct) correct++;
+        });
+        const wrong = currentQuestions.length - correct;
+        const percent = Math.round((correct / currentQuestions.length) * 100);
+        document.getElementById('correctCountTable').innerText = correct;
+        document.getElementById('wrongCountTable').innerText = wrong;
+        const correctPercent = Math.round((correct/currentQuestions.length)*100);
+        const wrongPercent = Math.round((wrong/currentQuestions.length)*100);
+        document.getElementById('correctPercentTable').innerText = `${correctPercent}%`;
+        document.getElementById('wrongPercentTable').innerText = `${wrongPercent}%`;
+        document.getElementById('totalPercentFinal').innerText = `${percent}%`;
+        document.getElementById('percentCircle').innerHTML = `${percent}%`;
+        document.getElementById('correctWrongText').innerHTML = `${correct} правильных · ${wrong} ошибок`;
+
+        // формируем детальный разбор
+        buildMistakesList();
+
+        showScreen('result');
+    }
+
+    function buildMistakesList() {
+        const container = document.getElementById('mistakesContainer');
+        container.innerHTML = '';
+        for (let i = 0; i < currentQuestions.length; i++) {
+            const q = currentQuestions[i];
+            const userAnsIndex = userAnswers[i];
+            const isCorrect = (userAnsIndex !== null && userAnsIndex === q.correct);
+            const userAnswerText = (userAnsIndex !== null) ? q.options[userAnsIndex] : "Не выбран";
+            const correctAnswerText = q.options[q.correct];
+            const itemDiv = document.createElement('div');
+            itemDiv.className = `mistake-item ${isCorrect ? 'correct-item' : 'wrong-item'}`;
+            itemDiv.innerHTML = `
+                <div class="mistake-question">${i+1}. ${q.text}</div>
+                <div class="mistake-details">
+                    <span class="${isCorrect ? 'badge-correct' : 'badge-wrong'}">
+                        <i class="fas ${isCorrect ? 'fa-check-circle' : 'fa-times-circle'}"></i> 
+                        ${isCorrect ? 'Верно' : 'Ошибка'}
+                    </span>
+                    <span class="your-answer"><i class="fas fa-user"></i> Ваш ответ: ${userAnswerText}</span>
+                    <span class="correct-answer"><i class="fas fa-check"></i> Правильный: ${correctAnswerText}</span>
+                </div>
+            `;
+            container.appendChild(itemDiv);
+        }
+        // если все вопросы отвечены, но может быть не выбрано — подсветим
+    }
+
+    function fullRestart() {
+        quizActive = false;
+        currentQuestions = [];
+        userAnswers = [];
+        currentIndex = 0;
+        showScreen('start');
+    }
+
+    // события
+    startBtn.addEventListener('click', () => showScreen('size'));
+    backToStartBtn.addEventListener('click', () => showScreen('start'));
+    globalRestartBtn.addEventListener('click', () => fullRestart());
+    prevBtn.addEventListener('click', prevQuestion);
+    nextBtn.addEventListener('click', nextQuestion);
+    finishBtn.addEventListener('click', finishQuiz);
+    document.getElementById('restartResultBtn').addEventListener('click', () => fullRestart());
+    document.querySelectorAll('.size-card').forEach(card => {
+        card.addEventListener('click', (e) => {
+            const size = card.getAttribute('data-size');
+            selectQuizSize(size);
+        });
+    });
+
+    // Сворачивание/разворачивание списка ошибок
+    let mistakesExpanded = true;
+    const toggleMistakesBtn = document.getElementById('toggleMistakesBtn');
+    const mistakesContainerDiv = document.getElementById('mistakesContainer');
+    toggleMistakesBtn.addEventListener('click', () => {
+        if (mistakesExpanded) {
+            mistakesContainerDiv.style.display = 'none';
+            toggleMistakesBtn.innerHTML = '<i class="fas fa-eye-slash"></i> Показать разбор';
+        } else {
+            mistakesContainerDiv.style.display = 'flex';
+            toggleMistakesBtn.innerHTML = '<i class="fas fa-eye"></i> Свернуть';
+        }
+        mistakesExpanded = !mistakesExpanded;
+    });
+    // инициализация
+    mistakesContainerDiv.style.display = 'flex';
+</script>
+</body>
+</html>
